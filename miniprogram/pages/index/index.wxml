@@ -1,0 +1,100 @@
+<view class="container">
+  <view class="image-switcher">
+    <button class="switch-btn" bindtap="prevImage">上一张</button>
+    <button class="switch-btn" bindtap="nextImage">下一张</button>
+  </view>
+ 
+  <!-- 中间区域：标题+画布 -->
+  <view
+    class="main-content"
+    style="width: {{canvasWidth + 20}}px; margin: 0 auto;"
+  >
+    <view class="canvas-inner">
+      <view class="canvas-header">
+        <view class="canvas-title-wrap">
+          <text class="canvas-title-script">{{imageTitleEnglish}}</text>
+        </view>
+        <view class="quote-container quote-under-title">
+          <text class="quote-text">{{quote}}</text>
+        </view>
+      </view>
+      <view class="canvas-wrap" style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;">
+        <canvas 
+          type="2d" 
+          id="gameCanvas" 
+          class="game-canvas"
+          width="{{canvasWidth}}"
+          height="{{canvasHeight}}"
+          style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+          bindtouchstart="handleCanvasTouchStart"
+          bindtouchmove="handleCanvasTouchMove"
+          bindtouchend="handleCanvasTouchEnd"
+          bindtouchcancel="handleCanvasTouchEnd"
+          disable-scroll="{{true}}"
+        ></canvas>
+        <view
+          wx:if="{{sparkleVisible}}"
+          class="sparkle {{celebrationSparkle ? 'sparkle--celebration' : ''}}"
+          style="left: {{sparkleX}}px; top: {{sparkleY}}px;"
+        >
+          ✨
+        </view>
+        <view
+          wx:if="{{meteorVisible}}"
+          class="meteor {{celebrationMeteor ? 'meteor--celebration' : ''}}"
+          style="left: {{meteorX}}px; top: {{meteorY}}px;"
+        ></view>
+        <view
+          wx:for="{{fireworkParticles}}"
+          wx:key="id"
+          class="firework-particle {{celebrationFirework ? 'firework-particle--celebration' : ''}}"
+          style="{{item.style}}"
+        >
+          {{item.symbol}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部固定区域 -->
+  <view class="footer-area">
+    <!-- 颜色区域 -->
+    <view class="bottom-bar">
+      <!-- 颜色选择区域 -->
+      <view class="color-picker">
+        <view 
+          class="color-item" 
+          wx:for="{{colors}}" 
+          wx:key="index" 
+          bindtap="handleColorSelect"
+          data-color="{{item}}"
+          data-index="{{index}}"
+        >
+          <view class="color-box" style="background-color: {{item}}"></view>
+          
+          <text class="color-index">{{colorIndexes[index]}}</text>
+        </view>
+      </view>
+
+      <!-- 当前选中颜色提示 -->
+      <view class="current-color">
+        <text>当前：</text>
+        <view class="color-box" style="background-color: {{selectedColor}}"></view>
+      </view>
+    </view>
+
+    <!-- 按钮区域 -->
+    <view class="action-bar">
+      <button class="action-btn" bindtap="toggleNumbers">{{showNumbers ? '消除编号' : '显示编号'}}</button>
+      <button class="action-btn" bindtap="saveImageToAlbum">保存图片</button>
+      <button class="action-btn" bindtap="shareToTimeline">分享到朋友圈</button>
+    </view>
+  </view>
+
+  <!-- 仅用于保存相册：合成标题 + 边框 + 网格（不占版面） -->
+  <canvas
+    type="2d"
+    id="exportCanvas"
+    class="export-canvas-hidden"
+  ></canvas>
+</view>
